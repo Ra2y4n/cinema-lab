@@ -10,3 +10,8 @@
 - The initial sandbox blocked external DNS and Git metadata writes. Scoped execution allowed dependency installation, account verification, and local commits. Port 3000 did not respond during the tool preview attempt. See the README to start on an alternate port.
 - Initial milestone commits: `991bef6` for the MVP and roadmap, `70a74ba` for the Express starter, and `264ad44` for the smoke test. See Git history for the startup error fix and setup documentation.
 - Next: review the owner's references before approving a visual direction. TMDB and MongoDB app integration, authentication, and the frontend are future milestones.
+
+## Homepage layout
+
+- The owner approved the poster grid concept and requested the layout with empty slots. The homepage uses four columns on desktop and two on narrow screens. Pictures and captions will be supplied by the owner.
+- The Express app serves the homepage at the root URL. The homepage, stylesheet, and API health route returned HTTP 200, and the existing HTTP smoke test passed.
