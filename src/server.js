@@ -7,6 +7,12 @@ if (!Number.isInteger(port) || port < 1 || port > 65535) {
   throw new Error('PORT must be an integer between 1 and 65535');
 }
 
-createApp().listen(port, host, () => {
+createApp().listen(port, host, (error) => {
+  if (error) {
+    console.error('Cinema Lab API failed to start:', error.message);
+    process.exitCode = 1;
+    return;
+  }
+
   console.log(`Cinema Lab API listening on http://${host}:${port}`);
 });
