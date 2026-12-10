@@ -1,0 +1,19 @@
+.about {
+  padding-block: clamp(1.5rem, 8vw, 5rem);
+}
+
+.about p {
+  max-width: 54ch;
+  line-height: 1.6;
+}
+
+.about section { margin-block-start: 2.5rem; }
+
+.back-link { color: inherit; }
+
+.tmdb-link {
+  display: inline-block;
+  padding-block: 0.5rem;
+}
+
+.tmdb-link img { display: block; }
