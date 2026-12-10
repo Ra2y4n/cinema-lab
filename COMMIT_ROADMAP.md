@@ -91,3 +91,7 @@ The 60 milestones below are provisional. Each commit should contain a coherent, 
 58. Document deployment and database setup
 59. Verify approved live deployment and capture screenshots
 60. Publish stable release and update changelog
+
+## Accelerated build
+
+The approved poster grid fulfills the homepage design direction. Its poster sequence and typography carry forward into integration. The working milestones record the upstream client, discovery, editorial data, profiles, persistence, sessions, user flows, and release preparation as separate Git commits. Gateway checks use the fixture catalog until a live TMDB token is available. Live deployment and the stable release require production configuration and owner approval.
