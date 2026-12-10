@@ -41,6 +41,8 @@ npm run test:e2e
 
 The first run uses deterministic HTTP fixtures. The second also exercises a real MongoDB server. The browser suite uses the fixture catalog and a separate, randomly named MongoDB database. If Edge is unavailable, install Chromium with `npx playwright install chromium` and leave `CINEMA_BROWSER_CHANNEL` unset.
 
+Run `npm run verify:tmdb -- --auth-only` to verify the saved TMDB credential before switching modes. After setting `CINEMA_DEMO_CATALOG=0` and restarting the local server, run `npm run verify:tmdb` to check live search, trending results, details, cast, filmography, and the poster and backdrop responses. The command keeps the token out of its output. To return to the sample catalog, set `CINEMA_DEMO_CATALOG=1` and restart with the demo database.
+
 ## Project documentation
 
 - [Production setup and deployment verification](DEPLOYMENT.md)

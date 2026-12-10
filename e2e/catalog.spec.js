@@ -69,3 +69,27 @@ test('trailers load on demand and the mobile layout fits the viewport', async ({
   await page.keyboard.press('Tab');
   await expect(page.getByRole('link', { name: 'Skip to the programme' })).toBeFocused();
 });
+
+test('movie details render permitted TMDB poster and backdrop images', async ({ page }) => {
+  await page.route('https://image.tmdb.org/t/p/**', route => route.fulfill({
+    path: 'public/images/programme/past-lives.jpg',
+    contentType: 'image/jpeg'
+  }));
+  await page.route('**/api/movies/666277', async route => {
+    const response = await route.fetch();
+    const data = await response.json();
+    await route.fulfill({ response, json: {
+      ...data,
+      poster: 'https://image.tmdb.org/t/p/w500/test-poster.jpg',
+      backdrop: 'https://image.tmdb.org/t/p/w780/test-backdrop.jpg',
+    } });
+  });
+
+  await page.goto('/movies/?id=666277');
+  const poster = page.locator('.detail-layout > .artwork img');
+  const backdrop = page.locator('.artwork--backdrop img');
+  await expect(poster).toHaveJSProperty('complete', true);
+  await expect.poll(() => poster.evaluate(image => image.naturalWidth)).toBeGreaterThan(0);
+  await backdrop.scrollIntoViewIfNeeded();
+  await expect.poll(() => backdrop.evaluate(image => image.naturalWidth)).toBeGreaterThan(0);
+});

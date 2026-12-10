@@ -10,7 +10,8 @@
     "start": "node --env-file-if-exists=.env src/server.js",
     "dev": "node --watch --env-file-if-exists=.env src/server.js",
     "test": "node --test",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "verify:tmdb": "node --env-file-if-exists=.env scripts/verify-tmdb.js"
   },
   "dependencies": {
     "express": "^5.1.0",
