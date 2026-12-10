@@ -20,3 +20,24 @@ test('returns API health and a JSON response for unknown routes', async (context
   assert.equal(missing.status, 404);
   assert.deepEqual(await missing.json(), { error: 'Not found' });
 });
+
+test('unconfigured services report unavailable while the approved homepage still loads', async (context) => {
+  const server = createApp({ config: { tmdbToken: '' } }).listen(0, '127.0.0.1');
+  context.after(() => server.close());
+  await once(server, 'listening');
+  const origin = `http://127.0.0.1:${server.address().port}`;
+
+  const result = await fetch(`${origin}/api/status`);
+  assert.deepEqual(await result.json(), { catalog: 'unconfigured', accounts: false });
+  const ready = await fetch(`${origin}/api/ready`);
+  assert.equal(ready.status, 503);
+  await ready.json();
+
+  const home = await fetch(origin);
+  assert.equal(home.status, 200);
+  assert.match(home.headers.get('content-security-policy'), /script-src 'self'/);
+  assert.match(await home.text(), /<h1>The programme<\/h1>/);
+  const privateConfiguration = await fetch(`${origin}/.env`);
+  assert.equal(privateConfiguration.status, 404);
+  await privateConfiguration.json();
+});
