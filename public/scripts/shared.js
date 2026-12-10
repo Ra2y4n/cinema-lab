@@ -37,7 +37,7 @@ export function status(element, message, isError = false) {
 
 export function heading(title) {
   document.querySelector('#page-heading').textContent = title;
-  document.title = title + ' · Cinema Lab';
+  document.title = title + ' · CINÉ.';
 }
 
 export function setBusy(element, busy) {

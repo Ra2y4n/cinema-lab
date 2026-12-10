@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 test('homepage retains its approved grid and connects the catalog pages', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('heading', { name: 'The programme' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'The Art of Seeing' })).toBeVisible();
   await expect(page.locator('.poster-grid > .poster')).toHaveCount(32);
   await expect(page.locator('.poster-grid img').nth(1)).toHaveAttribute('src', /fleabag/);
   await expect(page.locator('.poster-grid')).toHaveCSS('display', 'grid');

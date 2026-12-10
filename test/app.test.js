@@ -36,7 +36,7 @@ test('unconfigured services report unavailable while the approved homepage still
   const home = await fetch(origin);
   assert.equal(home.status, 200);
   assert.match(home.headers.get('content-security-policy'), /script-src 'self'/);
-  assert.match(await home.text(), /<h1>The programme<\/h1>/);
+  assert.match(await home.text(), /<h1>The Art of Seeing<\/h1>/);
   const privateConfiguration = await fetch(`${origin}/.env`);
   assert.equal(privateConfiguration.status, 404);
   await privateConfiguration.json();
