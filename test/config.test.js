@@ -1,0 +1,34 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { readRuntimeConfig } from '../src/config.js';
+
+test('local configuration defaults to loopback and no database or catalog', () => {
+  const config = readRuntimeConfig({});
+  assert.equal(config.host, '127.0.0.1');
+  assert.equal(config.port, 3000);
+  assert.equal(config.demoCatalog, false);
+  assert.equal(config.mongoUri, '');
+  assert.equal(config.proxyHops, 0);
+});
+
+test('production requires persistent storage and live catalog configuration', () => {
+  const live = {
+    NODE_ENV: 'production',
+    MONGODB_URI: 'mongodb://database/cinema',
+    TMDB_READ_ACCESS_TOKEN: 'server-side-only',
+    PUBLIC_ORIGIN: 'https://cinema.example',
+    TRUST_PROXY: '1'
+  };
+  assert.equal(readRuntimeConfig(live).proxyHops, 1);
+  assert.throws(() => readRuntimeConfig({ ...live, MONGODB_URI: '' }), /Production requires/);
+  assert.throws(() => readRuntimeConfig({ ...live, TMDB_READ_ACCESS_TOKEN: '' }), /Production requires/);
+  assert.throws(() => readRuntimeConfig({ ...live, CINEMA_DEMO_CATALOG: '1' }), /Production requires/);
+  assert.throws(() => readRuntimeConfig({ ...live, PUBLIC_ORIGIN: 'http://cinema.example' }), /must use HTTPS/);
+});
+
+test('invalid launch values fail before database or HTTP startup', () => {
+  assert.throws(() => readRuntimeConfig({ PORT: '65536' }), /PORT/);
+  assert.throws(() => readRuntimeConfig({ TRUST_PROXY: '-1' }), /TRUST_PROXY/);
+  assert.throws(() => readRuntimeConfig({ MONGODB_URI: 'file:///tmp' }), /MONGODB_URI/);
+  assert.throws(() => readRuntimeConfig({ PUBLIC_ORIGIN: 'https://cinema.example/path' }), /PUBLIC_ORIGIN/);
+});
