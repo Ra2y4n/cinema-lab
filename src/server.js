@@ -1,18 +1,46 @@
+import { once } from 'node:events';
+import { connectCinemaDatabase } from './accounts/database.js';
 import { createApp } from './app.js';
+import { readRuntimeConfig } from './config.js';
 
-const host = process.env.HOST || '127.0.0.1';
-const port = Number(process.env.PORT || 3000);
+let connection;
+let server;
 
-if (!Number.isInteger(port) || port < 1 || port > 65535) {
-  throw new Error('PORT must be an integer between 1 and 65535');
+try {
+  const config = readRuntimeConfig();
+  if (config.mongoUri) {
+    try {
+      connection = await connectCinemaDatabase(config.mongoUri);
+    } catch {
+      throw new Error('Could not connect to MongoDB. Check MONGODB_URI and database availability.');
+    }
+  }
+  server = createApp({ config, connection }).listen(config.port, config.host);
+  await once(server, 'listening');
+  console.log(`Cinema Lab listening on http://${config.host}:${config.port}`);
+} catch (error) {
+  console.error('Cinema Lab failed to start:', error.message);
+  await connection?.close();
+  process.exitCode = 1;
 }
 
-createApp().listen(port, host, (error) => {
-  if (error) {
-    console.error('Cinema Lab API failed to start:', error.message);
-    process.exitCode = 1;
-    return;
+if (server?.listening) {
+  function shutdown() {
+    const deadline = setTimeout(() => {
+      server.closeAllConnections();
+      process.exit(1);
+    }, 10_000);
+    deadline.unref();
+    server.close(async () => {
+      try {
+        await connection?.close();
+      } catch {
+        console.error('Cinema Lab could not close its database connection cleanly.');
+        process.exitCode = 1;
+      }
+      clearTimeout(deadline);
+    });
   }
-
-  console.log(`Cinema Lab API listening on http://${host}:${port}`);
-});
+  process.once('SIGTERM', shutdown);
+  process.once('SIGINT', shutdown);
+}
