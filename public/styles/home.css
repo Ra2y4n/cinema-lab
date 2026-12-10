@@ -98,12 +98,15 @@ h1 {
 
 .programme > h1 { margin-bottom: 0.35rem; }
 
+.programme-intro,
 .programme-tagline {
-  margin: 0 0 clamp(1rem, 2vw, 1.75rem);
   color: #c5b496;
   font-size: clamp(1rem, 1.8vw, 1.2rem);
   line-height: 1.4;
 }
+
+.programme-intro { margin: 0 0 0.5rem; }
+.programme-tagline { margin: 0 0 clamp(1rem, 2vw, 1.75rem); }
 
 .poster-grid {
   display: grid;
