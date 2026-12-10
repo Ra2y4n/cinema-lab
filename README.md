@@ -45,6 +45,8 @@ Run `npm run verify:tmdb -- --auth-only` to verify the saved TMDB credential bef
 
 ## Project documentation
 
+For a public launch, the repository includes a single-service Render Free Blueprint and instructions for connecting MongoDB Atlas Free. The setup guide covers secret entry, verifying the assigned HTTPS URL, and publishing it on GitHub. [Render and Atlas setup](DEPLOYMENT.md#render-and-mongodb-atlas)
+
 - [Production setup and deployment verification](DEPLOYMENT.md)
 - [API and data behavior](API.md)
 - [Project plan](PROJECT_PLAN.md)

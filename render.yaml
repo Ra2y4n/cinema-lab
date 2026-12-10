@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: cinema-lab
+    runtime: node
+    branch: main
+    plan: free
+    autoDeployTrigger: "off"
+    buildCommand: npm ci --omit=dev
+    startCommand: node src/server.js
+    healthCheckPath: /api/ready
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: CINEMA_DEMO_CATALOG
+        value: "0"
+      - key: MONGODB_URI
+        sync: false
+      - key: TMDB_READ_ACCESS_TOKEN
+        sync: false

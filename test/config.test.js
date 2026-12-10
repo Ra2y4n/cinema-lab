@@ -26,6 +26,17 @@ test('production requires persistent storage and live catalog configuration', ()
   assert.throws(() => readRuntimeConfig({ ...live, PUBLIC_ORIGIN: 'http://cinema.example' }), /must use HTTPS/);
 });
 
+test('Render uses its assigned HTTPS origin and respects an explicit custom domain', () => {
+  const env = {
+    NODE_ENV: 'production', RENDER: 'true', RENDER_EXTERNAL_URL: 'https://cinema-example.onrender.com',
+    MONGODB_URI: 'mongodb://database/cinema', TMDB_READ_ACCESS_TOKEN: 'test-only'
+  };
+  assert.equal(readRuntimeConfig(env).publicOrigin, env.RENDER_EXTERNAL_URL);
+  assert.equal(readRuntimeConfig({ ...env, PUBLIC_ORIGIN: 'https://cinema.example' }).publicOrigin, 'https://cinema.example');
+  assert.throws(() => readRuntimeConfig({ ...env, RENDER_EXTERNAL_URL: 'http://cinema.example' }), /HTTPS/);
+  assert.equal(readRuntimeConfig({ RENDER_EXTERNAL_URL: env.RENDER_EXTERNAL_URL }).publicOrigin, undefined);
+});
+
 test('invalid launch values fail before database or HTTP startup', () => {
   assert.throws(() => readRuntimeConfig({ PORT: '65536' }), /PORT/);
   assert.throws(() => readRuntimeConfig({ TRUST_PROXY: '-1' }), /TRUST_PROXY/);

@@ -2,6 +2,16 @@
 
 Cinema Lab runs as one Node.js service with a separate MongoDB database. The application serves its own frontend and API from the same origin.
 
+## Render and MongoDB Atlas
+
+1. Sign in to Atlas and select or create a Cinema Lab project. Choose a **Free (M0)** cluster in a region near your Render service and skip sample data. Create a database user with `readWrite` scoped to `cinema_lab`. Under **Connect → Drivers**, copy the SRV connection string, specify `/cinema_lab` before its query string and percent-encode any reserved characters in the database password. [Atlas Free setup](https://www.mongodb.com/docs/atlas/tutorial/deploy-free-tier-cluster/)
+2. Sign in to Render and connect the **Ra2y4n/cinema-lab** GitHub repository. Select **New → Blueprint**, branch **main**, and review the single **Free** web service in `render.yaml`. Enter the Atlas connection string as `MONGODB_URI` and the TMDB API Read Access Token as `TMDB_READ_ACCESS_TOKEN` in Render's secret prompts. Keep credentials in the dashboard. [Render Blueprint reference](https://render.com/docs/blueprint-spec)
+3. Applying the Blueprint starts the first deployment. Apply it only after the owner approves. From the service's **Connect → Outbound** tab, copy every listed CIDR to the Atlas project's IP access list. If the initial process failed before those entries took effect, trigger a manual deployment of the same commit. [Render outbound addresses](https://render.com/docs/outbound-ip-addresses)
+4. Render supplies the port and public HTTPS URL. Cinema Lab uses that URL for account request origin checks. Set `PUBLIC_ORIGIN` explicitly if switching to a custom domain. The Blueprint disables automatic code deployments and runs the live catalog. Configure trusted proxy hops for per-client login throttling only after confirming the ingress path described below. [Render runtime variables](https://render.com/docs/environment-variables)
+5. Open the assigned URL and run the deployment checks below. Confirm `/api/status` reports `catalog: live` and `accounts: true`. After the public checks pass, place the verified URL in the README and set the GitHub repository **About → Website** field to the same URL.
+
+Render Free sleeps after 15 minutes of inactivity and can take about a minute to wake. Atlas stores account data across service restarts. This configuration suits a low-traffic public preview. [Render Free limits](https://render.com/docs/free)
+
 ## Set up production
 
 1. Provision MongoDB with authentication, restricted network access and backups. Use a dedicated application database and a database user with permissions to read, write and create the required indexes.
