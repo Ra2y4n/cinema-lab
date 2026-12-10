@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141313">
+  <title>My Cinema · Cinema Lab</title>
+  <link rel="stylesheet" href="/styles/home.css">
+  <link rel="stylesheet" href="/styles/application.css">
+  <script type="module" src="/scripts/my-cinema.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header frame">
+    <a class="wordmark" href="/" aria-label="Cinema Lab home">Cinema Lab</a>
+    <nav aria-label="Main navigation">
+      <ul class="nav-list">
+        <li><a href="/discover/">Discover</a></li>
+        <li><a href="/collections/">Collections</a></li>
+        <li><a href="/filmmakers/">Filmmakers</a></li>
+        <li><a href="/my-cinema/" aria-current="page">My Cinema</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main class="frame app-main" id="main" tabindex="-1">
+    <header class="page-title">
+      <h1 id="page-heading">My Cinema</h1>
+      <p>Your watchlist, favourites, viewing history, and personal film lists.</p>
+    </header>
+    <p id="account-status" class="status" role="status">Checking sign-in…</p>
+    <div id="auth-forms" class="forms-layout" hidden>
+      <form id="login" class="panel stack">
+        <h2>Sign in</h2>
+        <label>Email <input type="email" name="email" autocomplete="username" maxlength="254" required></label>
+        <label>Password <input type="password" name="password" autocomplete="current-password" maxlength="128" required></label>
+        <div><button class="primary">Sign in</button></div>
+      </form>
+      <form id="register" class="panel stack">
+        <h2>Create an account</h2>
+        <label>Name <input name="name" autocomplete="name" minlength="2" maxlength="60" required></label>
+        <label>Email <input type="email" name="email" autocomplete="username" maxlength="254" required></label>
+        <label>Password <input type="password" name="password" autocomplete="new-password" minlength="12" maxlength="128" aria-describedby="password-help" required></label>
+        <small id="password-help">Use at least 12 characters.</small>
+        <div><button class="primary">Create an account</button></div>
+      </form>
+    </div>
+    <div id="dashboard" hidden>
+      <section class="panel">
+        <h2 id="profile-name">Profile</h2>
+        <p id="profile-email"></p>
+        <div class="button-row">
+          <button type="button" id="sign-out">Sign out</button>
+          <a href="/discover/">Discover films</a>
+          <a id="return-to-film" hidden>Return to film</a>
+        </div>
+      </section>
+      <section class="section-gap" aria-labelledby="statistics-heading">
+        <h2 id="statistics-heading">Viewing statistics</h2>
+        <dl id="statistics" class="stats"></dl>
+      </section>
+      <section class="section-gap" aria-labelledby="saved-heading">
+        <h2 id="saved-heading">Your films</h2>
+        <div class="button-row" id="entry-filters" role="group" aria-label="Filter saved films">
+          <button type="button" data-filter="all" aria-pressed="true">All saved</button>
+          <button type="button" data-filter="watchlist" aria-pressed="false">Watchlist</button>
+          <button type="button" data-filter="favourite" aria-pressed="false">Favourites</button>
+          <button type="button" data-filter="watched" aria-pressed="false">Viewing history</button>
+          <button type="button" data-filter="rating" aria-pressed="false">Ratings</button>
+          <button type="button" data-filter="review" aria-pressed="false">Reviews</button>
+        </div>
+        <p id="entry-count" class="status" role="status"></p>
+        <div id="entries" class="entry-list"></div>
+      </section>
+      <section class="section-gap" aria-labelledby="list-heading">
+        <h2 id="list-heading">Custom lists</h2>
+        <form class="panel stack" id="create-list">
+          <label>List name <input name="name" maxlength="80" required></label>
+          <div><button class="primary">Create list</button></div>
+        </form>
+        <p id="list-status" class="status" role="status"></p>
+        <div class="list-group" id="lists"></div>
+      </section>
+    </div>
+  </main>
+  <footer class="frame app-footer">
+    <a href="/">Cinema Lab</a>
+    <p>This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+    <a href="/about/">Credits and attribution</a>
+  </footer>
+</body>
+</html>
