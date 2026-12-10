@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141313">
+  <title>Collections · Cinema Lab</title>
+  <link rel="stylesheet" href="/styles/home.css">
+  <link rel="stylesheet" href="/styles/application.css">
+  <script type="module" src="/scripts/collections.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header frame">
+    <a class="wordmark" href="/" aria-label="Cinema Lab home">Cinema Lab</a>
+    <nav aria-label="Main navigation">
+      <ul class="nav-list">
+        <li><a href="/discover/">Discover</a></li>
+        <li><a href="/collections/" aria-current="page">Collections</a></li>
+        <li><a href="/filmmakers/">Filmmakers</a></li>
+        <li><a href="/my-cinema/">My Cinema</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main class="frame app-main" id="main" tabindex="-1">
+    <header class="page-title">
+      <h1 id="page-heading">Collections</h1>
+      <p>Discover curated programmes from Cinema Lab.</p>
+    </header>
+    <p id="collection-status" class="status" role="status">Loading collections…</p>
+    <div id="collection-content"></div>
+  </main>
+  <footer class="frame app-footer">
+    <a href="/">Cinema Lab</a>
+    <p>This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+    <a href="/about/">Credits and attribution</a>
+  </footer>
+</body>
+</html>
