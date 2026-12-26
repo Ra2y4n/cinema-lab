@@ -7,7 +7,10 @@ export function readRuntimeConfig(environment = process.env) {
   const tmdbToken = environment.TMDB_READ_ACCESS_TOKEN?.trim() || '';
   const proxyHops = Number(environment.TRUST_PROXY || 0);
   const renderOrigin = environment.RENDER === 'true' ? environment.RENDER_EXTERNAL_URL?.trim() : undefined;
-  const publicOrigin = environment.PUBLIC_ORIGIN?.trim() || renderOrigin || undefined;
+  const vercelOrigin = environment.VERCEL === '1' && environment.VERCEL_PROJECT_PRODUCTION_URL
+    ? 'https://' + environment.VERCEL_PROJECT_PRODUCTION_URL
+    : undefined;
+  const publicOrigin = environment.PUBLIC_ORIGIN?.trim() || renderOrigin || vercelOrigin || undefined;
 
   if (!Number.isInteger(port) || port < 1 || port > 65535) {
     throw new Error('PORT must be an integer between 1 and 65535');
