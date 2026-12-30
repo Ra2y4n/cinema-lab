@@ -26,6 +26,19 @@ test('production requires persistent storage and live catalog configuration', ()
   assert.throws(() => readRuntimeConfig({ ...live, PUBLIC_ORIGIN: 'http://cinema.example' }), /must use HTTPS/);
 });
 
+test('Vercel uses its production domain and enables live discovery independently of accounts', () => {
+  const env = {
+    NODE_ENV: 'production',
+    VERCEL: '1',
+    VERCEL_PROJECT_PRODUCTION_URL: 'cinema-lab.example'
+  };
+  const config = readRuntimeConfig(env);
+  assert.equal(config.demoCatalog, true);
+  assert.equal(config.publicOrigin, 'https://cinema-lab.example');
+  assert.equal(readRuntimeConfig({ ...env, TMDB_READ_ACCESS_TOKEN: 'fixture' }).demoCatalog, false);
+  assert.equal(readRuntimeConfig({ ...env, MONGODB_URI: 'mongodb://database/cinema' }).demoCatalog, true);
+});
+
 test('Render uses its assigned HTTPS origin and respects an explicit custom domain', () => {
   const env = {
     NODE_ENV: 'production', RENDER: 'true', RENDER_EXTERNAL_URL: 'https://cinema-example.onrender.com',

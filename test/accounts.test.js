@@ -86,6 +86,7 @@ test('account API handles missing MongoDB configuration and secures cookies on H
   const state = await client('/auth/session');
   assert.equal(state.status, 200);
   assert.equal(state.json.user, null);
+  assert.equal(state.json.accountsAvailable, false);
   assert.match(state.json.csrfToken, /^[\w-]{43}$/);
   assert.match(state.headers.get('cache-control'), /no-store/);
   const [csrf] = state.headers.getSetCookie();

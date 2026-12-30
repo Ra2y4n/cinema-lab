@@ -186,7 +186,12 @@ document.querySelector('#sign-out').addEventListener('click', async event => {
   }
 });
 
-getSession().then(async ({ user }) => {
+getSession().then(async ({ user, accountsAvailable }) => {
+  if (accountsAvailable === false) {
+    status(feedback, 'Sign-in and saved lists are currently unavailable.');
+    feedback.after(node('a', { href: '/discover/', textContent: 'Browse films' }));
+    return;
+  }
   showSession(user);
   if (user) await loadDashboard();
   status(feedback, '');

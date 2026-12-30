@@ -5,28 +5,27 @@ import { readRuntimeConfig } from './config.js';
 
 const server = express();
 server.disable('x-powered-by');
-let application;
+const config = readRuntimeConfig();
+const publicApp = createApp({ config });
+let accountApp;
+let retryAfter = 0;
 
-async function initialize() {
-  const config = readRuntimeConfig();
-  const connection = config.mongoUri ? await connectCinemaDatabase(config.mongoUri) : undefined;
-  return createApp({ config, connection });
-}
-
-// Share the connection across requests on a warm Vercel instance.
+// Only account and readiness requests need MongoDB. Browsing stays available
+// while Atlas starts, and concurrent sign-ins share one connection attempt.
 server.use(async (request, response) => {
-  application ??= initialize().catch(() => {
-    application = undefined;
-    throw new Error('Cinema Lab initialization failed');
-  });
-  let app;
-  try {
-    app = await application;
-  } catch {
-    response.writeHead(503, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
-    response.end(JSON.stringify({ error: 'Cinema Lab is temporarily unavailable.' }));
-    return;
+  const needsDatabase = /^\/api\/(auth|me|status|ready)(\/|$)/i.test(request.path);
+  if (!needsDatabase || !config.mongoUri || Date.now() < retryAfter) {
+    return publicApp(request, response);
   }
+
+  accountApp ??= connectCinemaDatabase(config.mongoUri)
+    .then(connection => createApp({ config, connection }))
+    .catch(() => {
+      accountApp = undefined;
+      retryAfter = Date.now() + 15_000;
+      return publicApp;
+    });
+  const app = await accountApp;
   app(request, response);
 });
 

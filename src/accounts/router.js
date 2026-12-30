@@ -52,7 +52,11 @@ export function createAccountsRouter({ connection, secureCookies, publicOrigin }
       await session.revoke(request, response);
       return response.json({ user: null, csrfToken: session.renewAnonymousToken(response) });
     }
-    response.json({ user: null, csrfToken: session.anonymousToken(request, response) });
+    response.json({
+      user: null,
+      accountsAvailable: connection?.readyState === 1,
+      csrfToken: session.anonymousToken(request, response)
+    });
   });
 
   router.post('/auth/register', requireDatabase, requireCsrf, throttle, async (request, response) => {

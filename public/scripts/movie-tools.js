@@ -9,7 +9,11 @@ export async function addFilmTools(container, movie) {
   panel.append(message);
   container.append(panel);
   try {
-    const { user } = await getSession();
+    const { user, accountsAvailable } = await getSession();
+    if (accountsAvailable === false) {
+      panel.remove();
+      return;
+    }
     if (!user) {
       status(message, '');
       panel.append(node('a', { href: '/my-cinema/?film=' + encodeURIComponent(movie.id), textContent: 'Sign in to save this film' }));

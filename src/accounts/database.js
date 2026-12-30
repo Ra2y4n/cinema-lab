@@ -5,6 +5,8 @@ export async function connectCinemaDatabase(uri, { dbName } = {}) {
   const connection = mongoose.createConnection(uri, {
     autoIndex: true,
     dbName,
+    maxPoolSize: 5,
+    maxIdleTimeMS: 60_000,
     serverSelectionTimeoutMS: 5000
   });
 
