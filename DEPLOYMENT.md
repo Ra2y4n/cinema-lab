@@ -1,6 +1,14 @@
 # Deployment
 
-Cinema Lab runs as one Node.js service with a separate MongoDB database. The application serves its own frontend and API from the same origin.
+Cinema Lab serves its frontend and API from the same origin. The public site is [deployed on Vercel](https://cinema-lab-ra2y4n-roan.vercel.app/).
+
+## Vercel
+
+1. Import `Ra2y4n/cinema-lab` on the Hobby plan, using the repository root and the `main` branch. Keep the default build commands. The repository's `vercel.json` publishes `public/` and routes API requests to `api/cinema.js`.
+2. For accounts and persistent libraries, connect a dedicated MongoDB database to the Production environment as `MONGODB_URI`. The Atlas integration can supply this variable directly. Use a separate database for previews and tests.
+3. For live film discovery, set `TMDB_READ_ACCESS_TOKEN` as a Production secret. Without a token the site labels the bundled sample catalogue. Leave `CINEMA_DEMO_CATALOG` unset to select live mode when a token is available.
+4. Redeploy after changing environment variables. The server uses Vercel's production domain for origin checks. If you switch to a custom domain, set `PUBLIC_ORIGIN` to its HTTPS origin without a trailing slash.
+5. Check `/api/status` for the catalog mode and account availability. Verify a real search and sign-in separately. The [deployment checks](#verify-the-deployment) cover a fully connected release.
 
 ## Render and MongoDB Atlas
 

@@ -1,6 +1,6 @@
 # Cinema Lab
 
-[Open Cinema Lab on Vercel](https://cinema-lab-eight.vercel.app/)
+[Open Cinema Lab on Vercel](https://cinema-lab-ra2y4n-roan.vercel.app/)
 
 Cinema Lab is a film discovery and personal cinema platform with a poster programme on the homepage and an editorial focus on international, Indian and independent film.
 
@@ -47,7 +47,7 @@ Run `npm run verify:tmdb -- --auth-only` to verify the saved TMDB credential bef
 
 ## Project documentation
 
-For a public launch, the repository includes a single-service Render Free Blueprint and instructions for connecting MongoDB Atlas Free. The setup guide covers secret entry, verifying the assigned HTTPS URL, and publishing it on GitHub. [Render and Atlas setup](DEPLOYMENT.md#render-and-mongodb-atlas)
+Vercel serves the site from `public/` and runs the Express API in a Node.js function. See the [Vercel deployment guide](DEPLOYMENT.md#vercel) for production settings and verification.
 
 - [Production setup and deployment verification](DEPLOYMENT.md)
 - [API and data behavior](API.md)
