@@ -1,5 +1,7 @@
 # Cinema Lab
 
+[Open Cinema Lab on Vercel](https://cinema-lab-eight.vercel.app/)
+
 Cinema Lab is a film discovery and personal cinema platform with a poster programme on the homepage and an editorial focus on international, Indian and independent film.
 
 ## Run locally
