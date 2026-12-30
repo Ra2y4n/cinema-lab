@@ -2,9 +2,10 @@ export function readRuntimeConfig(environment = process.env) {
   const host = environment.HOST?.trim() || '127.0.0.1';
   const port = Number(environment.PORT || 3000);
   const production = environment.NODE_ENV === 'production';
-  const demoCatalog = environment.CINEMA_DEMO_CATALOG === '1';
   const mongoUri = environment.MONGODB_URI?.trim() || '';
   const tmdbToken = environment.TMDB_READ_ACCESS_TOKEN?.trim() || '';
+  const hostedPreview = environment.VERCEL === '1';
+  const demoCatalog = environment.CINEMA_DEMO_CATALOG === '1' || (hostedPreview && !tmdbToken);
   const proxyHops = Number(environment.TRUST_PROXY || 0);
   const renderOrigin = environment.RENDER === 'true' ? environment.RENDER_EXTERNAL_URL?.trim() : undefined;
   const vercelOrigin = environment.VERCEL === '1' && environment.VERCEL_PROJECT_PRODUCTION_URL
@@ -21,7 +22,7 @@ export function readRuntimeConfig(environment = process.env) {
   if (mongoUri && !/^mongodb(?:\+srv)?:\/\//.test(mongoUri)) {
     throw new Error('MONGODB_URI must use the mongodb or mongodb+srv scheme');
   }
-  if (production && (demoCatalog || !mongoUri || !tmdbToken)) {
+  if (production && !hostedPreview && (demoCatalog || !mongoUri || !tmdbToken)) {
     throw new Error('Production requires MongoDB and a TMDB token. Demo mode is for development.');
   }
   if (publicOrigin) {
